@@ -73,9 +73,7 @@ This is a simple example that uses [http://pythonpaste.org/deploy/ Paste Deploy]
 
 At the top of the file, we enable trace logging. This allows you to watch for log messages by running:
 
-{{{
-python -m win32traceutil
-}}}
+    python -m win32traceutil
 
 This is very useful for debugging, though you probably want to remove the import if `win32traceutil` for production use.
 
@@ -83,44 +81,35 @@ Next, we define the `__ExtensionFactory__()` function, which is the entry point 
 
 The handler may optionally take other applications as keyword arguments, which will be available on various sub-domains:
 
-{{{
     return isapi_wsgi.ISAPIThreadPoolHandler(default_app, foo=foo_app, bar=bar_app)
-}}}
 
 Here, `/foo` (under the virtual directory where the handler is installed - more on that in moment) will execute the WSGI application represented by the `foo_app` callable, `/bar` will execute `bar_app` and everything else will go to `default_app`.
 
 With the entry point configured, the rest of the script is concerned with creating a DLL file and configuring IIS. Let's look at the code again:
 
-{{{
-if __name__=='__main__':
-    from isapi.install import ISAPIParameters, ScriptMapParams, VirtualDirParameters, HandleCommandLine
-    
-    params = ISAPIParameters()
-    sm = [
-        ScriptMapParams(Extension="*", Flags=0)
-    ]
-    
-    vd = VirtualDirParameters(Name="wsgi-test",
+    if __name__=='__main__':
+        from isapi.install import ISAPIParameters, ScriptMapParams, VirtualDirParameters, HandleCommandLine
+        params = ISAPIParameters()
+        sm = [
+            ScriptMapParams(Extension="*", Flags=0)
+        ]
+        
+        vd = VirtualDirParameters(Name="wsgi-test",
                               Description = "A test application",
                               ScriptMaps = sm,
                               ScriptMapUpdate = "replace"
                               )
-    
-    params.VirtualDirs = [vd]
-    HandleCommandLine(params)
-}}}
+        
+        params.VirtualDirs = [vd]
+        HandleCommandLine(params)
 
 The `HandleCommandLine` function parses command line options and is capable of configuring IIS when the script is run like so (if the script is called `myapp.py`):
 
-{{{
-python myapp.py install
-}}}
+    python myapp.py install
 
 This will configure the default IIS site. If you want to configure another site, you can use the --server argument:
 
-{{{
-python myapp.py install --server=MySite
-}}}
+    python myapp.py install --server=MySite
 
 `MySite` is the name of the site object in the IIS console.
 
@@ -128,13 +117,11 @@ When this script is run, a DLL file will be created in the current directory, ca
 
 In the example above, the configuration takes place in a virtual directory called "wsgi-test" that is created if it does not exist. To configure the root of the IIS site, pass `Name="/"`:
 
-{{{
-    vd = VirtualDirParameters(Name="wsgi-test",
+        vd = VirtualDirParameters(Name="wsgi-test",
                               Description = "A test application",
                               ScriptMaps = sm,
                               ScriptMapUpdate = "replace"
                               )
-}}}
 
 ## IIS configuration 
 
@@ -154,10 +141,8 @@ The two most common approaches for managing a local Pythone environment are [htt
 
 Presuming your global Python environment is relatively clean, you should be able to load the packages in a specific virtualenv by placing the following at the top if your ISAPI-WSGI script:
 
-{{{
-import site
-site.addsitedir('/path/to/virtualenv/lib/python2.5/site-packages')
-}}}
+    import site
+    site.addsitedir('/path/to/virtualenv/lib/python2.5/site-packages')
 
 This assumes the virtualenv uses Python 2.5 and is installed in /path/to/virtualenv.
 
@@ -165,22 +150,20 @@ This assumes the virtualenv uses Python 2.5 and is installed in /path/to/virtual
 
 If you are using zc.buildout, you probably want to make sure that WSGI application contains the packages in the working set managed for your application by the buildout process. As long as you are using Paste Deploy to configure your WSGI application, there is a buildout recipe which can generate the ISAPI-WSGI script and even automatically install it for you. It can be used like this:
 
-{{{
-[buildout]
-parts = wsgi
-develop = src/myapp
-
-[wsgi]
-recipe = collective.recipe.isapiwsgi
-eggs =
-    wsgiref
-    isapi_wsgi
-    myapp
-config-file = ${buildout:directory}/production-deployment.ini
-directory = /
-server = Default
-debug = True
-}}}
+    [buildout]
+    parts = wsgi
+    develop = src/myapp
+    
+    [wsgi]
+    recipe = collective.recipe.isapiwsgi
+    eggs =
+        wsgiref
+        isapi_wsgi
+        myapp
+    config-file = ${buildout:directory}/production-deployment.ini
+    directory = /
+    server = Default
+    debug = True
 
 This example configures the root of the IIS site called 'Default' with a script similar to the one shown above.
 
