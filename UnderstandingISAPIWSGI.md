@@ -1,10 +1,10 @@
-An overview of ISAPI-WSGI and how it works
+# An overview of ISAPI-WSGI and how it works
 
-= Introduction =
+## Introduction 
 
 ISAPI-WSGI is a Python module which allows you to deploy a Python WSGI application natively in Microsoft IIS. This means that, for example, you can use IIS thread pooling and load balancing to manage the resources of your application: there is no need to start a separate process or service.
 
-= Installation and pre-requisites =
+## Installation and pre-requisites 
 
 To use ISAPI-WSGI, you first need to install:
 
@@ -15,63 +15,61 @@ To use ISAPI-WSGI, you first need to install:
 
 `wsgiref` and `isapi_wsgi` are available on PyPI and can be installed using `easy_install` or `zc.buildout`. Thus, if you want to install these into your global Python environment and you have easy_install available, you can get the latest version with:
 
-{{{
-  > easy_install -U wsgiref
-  > easy_install -U isapi_wsgi
-}}}
 
-= Theory =
+    > easy_install -U wsgiref
+    > easy_install -U isapi_wsgi
+
+
+## Theory
 
 Under the hood, ISAPI-WSGI uses the `isapi` module from the Python Win32 extensions. The normal usage pattern is like this:
 
-  # Create a script which loads (or contains) your WSGI application and initialies it
-  # In this script, place a method `__ExtensionFactory__()` which returns an ISAPI-WSGI object (either the 'simple' or 'threadpool' handler)
-  # Also in this script, add some initialisation boilerplate which is run when the script is executed through the interpreter.
-  # The initialisation boilerplate creates a DLL file and installs it as a "wildcard" handler in IIS, either for an entire site, or for a virual directory in that site.
-  # When a request is received by IIS, it will pass it onto the wildcard handler, which will translate the request into a WSGI request for your application.
+ Create a script which loads (or contains) your WSGI application and initialies it
+ In this script, place a method `__ExtensionFactory__()` which returns an ISAPI-WSGI object (either the 'simple' or 'threadpool' handler)
+ Also in this script, add some initialisation boilerplate which is run when the script is executed through the interpreter.
+ The initialisation boilerplate creates a DLL file and installs it as a "wildcard" handler in IIS, either for an entire site, or for a virual directory in that site.
+ When a request is received by IIS, it will pass it onto the wildcard handler, which will translate the request into a WSGI request for your application.
 
 Note that the automatic IIS configuration in step 4 is convenience only. It is possible to configure IIS manually by installing a wildcard handler using the generated DLL file. If you prefer to do this, you can ignore the `VirtualDirs` list being created below. Do remember to turn off "Check for existence of file" in the IIS configuration.
 
-= Example =
+### Example 
 
 This is a simple example that uses [http://pythonpaste.org/deploy/ Paste Deploy]. Paste Deploy loads a WSGI application (configured in a Paste Deploy INI file not shown here), runs in a thread-pool, and installs to a virtual directory called 'wsgi-test':
 
-{{{
-# Enable tracing. Run 'python -m win32traceutil'
-if hasattr(sys, "isapidllhandle"): 
-    import win32traceutil
+    # Enable tracing. Run 'python -m win32traceutil'
+    if hasattr(sys, "isapidllhandle"): 
+        import win32traceutil
 
-# The entry point for the ISAPI extension.
-def __ExtensionFactory__():
-    from paste.deploy import loadapp
-    from paste.script.util.logging_config import fileConfig
+    # The entry point for the ISAPI extension.
+    def __ExtensionFactory__():
+        from paste.deploy import loadapp
+        from paste.script.util.logging_config import fileConfig
 
-    configfile="C:\\MyApp\\MyApp.ini"
-    fileConfig(configfile)
-    application = loadapp("config:" + configfile)
+        configfile="C:\\MyApp\\MyApp.ini"
+        fileConfig(configfile)
+        application = loadapp("config:" + configfile)
 
-    import isapi_wsgi
-    return isapi_wsgi.ISAPIThreadPoolHandler(application)
+        import isapi_wsgi
+        return isapi_wsgi.ISAPIThreadPoolHandler(application)
 
-# ISAPI installation
-if __name__=='__main__':
-    from isapi.install import ISAPIParameters, ScriptMapParams, VirtualDirParameters, HandleCommandLine
-    
-    params = ISAPIParameters()
-    sm = [
-        ScriptMapParams(Extension="*", Flags=0)
-    ]
-    
-    vd = VirtualDirParameters(Name="wsgi-test",
+    # ISAPI installation
+    if __name__=='__main__':
+        from isapi.install import ISAPIParameters, ScriptMapParams, VirtualDirParameters, HandleCommandLine
+        
+        params = ISAPIParameters()
+        sm = [
+            ScriptMapParams(Extension="*", Flags=0)
+        ]
+        
+        vd = VirtualDirParameters(Name="wsgi-test",
                               Description = "A test application",
                               ScriptMaps = sm,
                               ScriptMapUpdate = "replace"
                               )
-    
-    params.VirtualDirs = [vd]
-    HandleCommandLine(params)
+        
+        params.VirtualDirs = [vd]
+        HandleCommandLine(params)
 
-}}}
 
 At the top of the file, we enable trace logging. This allows you to watch for log messages by running:
 
@@ -138,21 +136,21 @@ In the example above, the configuration takes place in a virtual directory calle
                               )
 }}}
 
-= IIS configuration =
+## IIS configuration 
 
 Presuming you are using the thread pool handler, you can configure the application pool to use from the properties of the site or virtual directory in IIS, under the "Home directory" tab. This application pool can be configured to monitor memory usage, limit resource consumption, automatically restart processes and so on. If you are using IIS 7.x, Isapi_wsgi requires that IIS 6.0 Management Compatibility is installed.
 
-== Security ==
+## Security
 
 IIS may need write access to be able to write log files or other temporary files. The exact requirements will be application-dependent, but bear in mind that when your application runs in an IIS application pool, the user to run as can be set in the application pool configuration. The win32traceutil log should be able to tell you of any "permission denied" errors stopping your application from executing correctly.
 
-= Managing your environment =
+## Managing your environment 
 
 Most non-trivial applications will depend on third party libraries, and most people will not want to install those packages in their global Python environment. It is probably a good idea to install the Python Win32 extensions globally, but everything else (including `wsgiref` and `isapi_wsgi`) can be placed in a local environment.
 
 The two most common approaches for managing a local Pythone environment are [http://pypi.python.org/pypi/virtualenv virtualenv] and [http://www.buildout.org/ zc.buildout]
 
-== Using virtualenv ==
+## Using virtualenv
 
 Presuming your global Python environment is relatively clean, you should be able to load the packages in a specific virtualenv by placing the following at the top if your ISAPI-WSGI script:
 
@@ -163,7 +161,7 @@ site.addsitedir('/path/to/virtualenv/lib/python2.5/site-packages')
 
 This assumes the virtualenv uses Python 2.5 and is installed in /path/to/virtualenv.
 
-== Using zc.buildout ==
+## Using zc.buildout 
 
 If you are using zc.buildout, you probably want to make sure that WSGI application contains the packages in the working set managed for your application by the buildout process. As long as you are using Paste Deploy to configure your WSGI application, there is a buildout recipe which can generate the ISAPI-WSGI script and even automatically install it for you. It can be used like this:
 
