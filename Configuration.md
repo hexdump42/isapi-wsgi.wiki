@@ -4,7 +4,7 @@ The purpose of this document is to detail the basic configuration steps required
 
 This document assumes that you have already installed the isapi_wsgi module. If you haven't completed this step, then consult the following document:
 
- [Installation Instructions](Installation Instructions) 
+ [Installation Instructions](Installation) 
 
 For further examples on configuring isapi_wsi, please refer to the guides for integrating isapi_wsgi with some of the more commonly used Python web frameworks and applications:
 
