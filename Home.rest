@@ -1,4 +1,3 @@
-#summary TOC for isapi_wsgi.
 
 = Introduction =
 
