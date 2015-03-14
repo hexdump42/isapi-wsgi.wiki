@@ -1,7 +1,11 @@
 
 ## Introduction 
 
-Documentation for isapi_wsgi 4.0.2
+This wiki is being migrated from old google code site:
+
+https://code.google.com/p/isapi-wsgi/wiki/
+
+## Documentation for isapi_wsgi 4.0.2
 
   * [An overview of ISAPI-WSGI and how it works](Understanding ISAPI WSGI )
   * [Installation](Installation)
