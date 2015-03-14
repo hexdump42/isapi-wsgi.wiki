@@ -7,7 +7,7 @@ https://code.google.com/p/isapi-wsgi/wiki/
 
 ## Documentation for isapi_wsgi 4.0.2
 
-  * [An overview of ISAPI-WSGI and how it works](Understanding ISAPI WSGI )
+  * [An overview of ISAPI-WSGI and how it works](Understanding ISAPI WSGI)
   * [Installation](Installation)
   * [Configuration](Configuration)
     * [Integration with Django](Integration with Django)
