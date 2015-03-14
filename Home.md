@@ -5,7 +5,7 @@ Documentation for isapi_wsgi 4.0.2
 
   * [An overview of ISAPI-WSGI and how it works](Understanding ISAPI WSGI )
   * [Installation](Installation)
-  * Configuration
+  * [Configuration](Configuration)
     * [IntegrationWithDjango Integration with Django]
     * [IntegrationWithTG Integration with TurboGears and CherryPy]
     * [ServingAPylonsAppWithIIS Integration with Pylons]
