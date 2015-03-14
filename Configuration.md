@@ -9,7 +9,9 @@ This document assumes that you have already installed the isapi_wsgi module. If 
 For further examples on configuring isapi_wsi, please refer to the guides for integrating isapi_wsgi with some of the more commonly used Python web frameworks and applications:
 
  [Integration with Django](Integration with Django)
+
  Integration with TurboGears/CherryPy
+
  Serving a Pylons app with IIS 
 
 Also the examples that come with the isapi_wsgi distribution may be helpful:
