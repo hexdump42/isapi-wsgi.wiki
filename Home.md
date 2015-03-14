@@ -1,9 +1,9 @@
 
-= Introduction =
+## Introduction 
 
 Documentation for isapi_wsgi 4.0.2
 
-  * [UnderstandingISAPIWSGI An overview of ISAPI-WSGI and how it works]
+  * [An overview of ISAPI-WSGI and how it works](Understanding ISAPI WSGI )
   * [InstallationInstructions Installation]
   * Configuration
     * [IntegrationWithDjango Integration with Django]
@@ -13,4 +13,4 @@ Documentation for isapi_wsgi 4.0.2
     * [IntegrationWithMoinMoin Integration with MoinMoin]
     * [ServingFromRoot Serving from IIS root]
   * [ChangesByVersion Changes By Version]
-  * [CreditsAndThanks Credits & Thanks]
+  * [Credits & Thanks](Credits and Thanks)
