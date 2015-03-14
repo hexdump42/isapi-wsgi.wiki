@@ -6,18 +6,18 @@ The actual figures given here were derived from testing with Microsoft IIS 6.0 r
 
 In all cases, the particular WSGI application which was used for testing was as follows:
 
-def app(environ, start_response):
-    '''Simple app as per PEP 333'''
-    status = '200 OK'
-    output = '''<html><header>
+    def app(environ, start_response):
+        '''Simple app as per PEP 333'''
+        status = '200 OK'
+        output = '''<html><header>
             <title>Benchmark Page</title>
             </header><body>
             <p>Hello world</p>
             </body></html>'''
-    start_response(status, [('Content-type', 'text/html')])
-    return [output]
+        start_response(status, [('Content-type', 'text/html')])
+        return [output]
 
-Static File Testing
+## Static File Testing
 
 The static file test used as a baseline consisted of placing a file in a IIS virtual directory setup to only serve static files from the local filesystem. This contained the basic HTML tags and text for a 'Hello World' page. The throughput for this test was normalised to being 1000 requests/sec. Subsequent results have been adjusted in the same proportion to make it easier to compare the different values.
 Test Of wsgi_cgi Adapter
@@ -31,19 +31,20 @@ Test Of ASP.NET
 
 An ASP.NET file using ASP classic style and VB as it's code language was used to generate the HMTL Hello World.
 
-<%@ Page Language="VB" %>
-<html><header>
-<title>Benchmark Page</title>
-</header><body>
-<p><%="Hello world" %></p>
-</body></html>
+    <%@ Page Language="VB" %>
+    <html><header>
+    <title>Benchmark Page</title>
+    </header><body>
+    <p><%="Hello world" %></p>
+    </body></html>
 
 The result of the test gave an adjusted figure of 670 requests/sec.
-Summary of Results
 
-Mechanism 	Requests/sec
-wsgi_cgi 	10
-isapi_wsgi (ISAPISimpleHandler)	167
+## Summary of Results
+
+Mechanism 	                        Requests/sec
+wsgi_cgi 	                        10
+isapi_wsgi (ISAPISimpleHandler)	        167
 isapi_wsgi (ISAPIThreadPoolHandler) 	170
-ASP.NET (Classic ASP) 	637
-static 	1000 
+ASP.NET (Classic ASP) 	                637
+static 	                                1000 
