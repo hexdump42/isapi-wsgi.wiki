@@ -13,5 +13,5 @@ Documentation for isapi_wsgi 4.0.2
     * [IntegrationWithMoinMoin Integration with MoinMoin]
     * [ServingFromRoot Serving from IIS root]
   * [Performance Estimates](Performance Estimates)
-  * [ChangesByVersion Changes By Version]
+  * [Changes By Version](Changes By Version)
   * [Credits & Thanks](Credits and Thanks)
