@@ -4,6 +4,7 @@ Drawing inspiration from Grahams benchmarking of mod_wsgi, a normalised figure o
 
 The actual figures given here were derived from testing with Microsoft IIS 6.0 running on a Windows Server 2003 Standard Edition R2 SP1 and the Microsoft Web Application Stress Tool (WAST). IIS is configured as a standard installation. WAST was configured to run with 50 concurrent requests for the duration of 1 minute. The benchmarks were run multiple times, and the published figures have been averaged and rounded to give as described what is more an estimate of the relative performance to the other mechanisms for running python code under IIS, than a definitive indicator of performance for the specific mechanism.
 
+## ISAPI WSGI Testing
 In all cases, the particular WSGI application which was used for testing was as follows:
 
     def app(environ, start_response):
@@ -22,12 +23,16 @@ In all cases, the particular WSGI application which was used for testing was as 
 The static file test used as a baseline consisted of placing a file in a IIS virtual directory setup to only serve static files from the local filesystem. This contained the basic HTML tags and text for a 'Hello World' page. The throughput for this test was normalised to being 1000 requests/sec. Subsequent results have been adjusted in the same proportion to make it easier to compare the different values.
 Test Of wsgi_cgi Adapter
 
+## WSGI CGI Testing
+
 For the CGI test, the WSGI adapter listed in the WSGI PEP was used. This was included in the same file as the actual WSGI application.
 
 The result of the test gave an adjusted figure of 10 requests/sec. So using the static file benchmark as our baseline, static files could be served up 100 times quicker than running the CGI script to generate the same value.
 
 Note that the CGI test involves spawning a separate python interpreter process to run the CGI script.
 Test Of ASP.NET
+
+## ASP.NET Testing
 
 An ASP.NET file using ASP classic style and VB as it's code language was used to generate the HMTL Hello World.
 
@@ -42,9 +47,10 @@ The result of the test gave an adjusted figure of 670 requests/sec.
 
 ## Summary of Results
 
-Mechanism 	                        Requests/sec
-wsgi_cgi 	                        10
-isapi_wsgi (ISAPISimpleHandler)	        167
-isapi_wsgi (ISAPIThreadPoolHandler) 	170
-ASP.NET (Classic ASP) 	                637
-static 	                                1000 
+| Mechanism                          | Requests/sec|
+|------------------------------------|-------------|
+| wsgi_cgi                           |           10|
+| isapi_wsgi (ISAPISimpleHandler)    |          167|
+| isapi_wsgi (ISAPIThreadPoolHandler)|          170|
+| ASP.NET (Classic ASP)              |          637|
+| static                             |         1000|
