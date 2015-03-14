@@ -12,5 +12,6 @@ Documentation for isapi_wsgi 4.0.2
     * [ServingMercurialWithWSGIISAPI Integration with Mercurial]
     * [IntegrationWithMoinMoin Integration with MoinMoin]
     * [ServingFromRoot Serving from IIS root]
+  * [Performance Estimates](Performance Estimates)
   * [ChangesByVersion Changes By Version]
   * [Credits & Thanks](Credits and Thanks)
